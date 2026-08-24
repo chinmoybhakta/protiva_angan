@@ -18,7 +18,7 @@ export default function CartDrawer() {
 
   const [isCheckout, setIsCheckout] = useState(false);
   const [deliveryZone, setDeliveryZone] = useState<"inside" | "outside">("inside");
-  const [paymentType, setPaymentType] = useState<"COD" | "Bank Transfer" | "Bkash" | "Nagad">("COD");
+  const [paymentType, setPaymentType] = useState<"Cash On Delivery" | "Bank Transfer" | "Bkash" | "Nagad">("Cash On Delivery");
 
   const courierCharge = deliveryZone === "inside" ? 90 : 130;
   const total = subtotal + courierCharge;
@@ -166,7 +166,7 @@ export default function CartDrawer() {
               <div>
                 <label className="text-xs font-semibold block mb-1">পেমেন্ট মেথড *</label>
                 <div className="grid grid-cols-2 gap-2 text-xs">
-                  {(["COD", "Bank Transfer", "Bkash", "Nagad"] as const).map((method) => (
+                  {(["Cash On Delivery", "Bank Transfer", "Bkash", "Nagad"] as const).map((method) => (
                     <button
                       key={method}
                       type="button"
@@ -181,19 +181,19 @@ export default function CartDrawer() {
                 </div>
               </div>
 
-              {paymentType === "COD" && hasCustomizedItems && (
+              {paymentType === "Cash On Delivery" && hasCustomizedItems && (
                 <div className="p-2 bg-amber-100 text-amber-900 text-xs rounded">
                   হাতে তৈরি বা কাস্টমাইজড পণ্যের জন্য অর্ধেকমূল্য পূর্বে পরিশোধ করতে হবে।
                 </div>
               )}
 
-              {paymentType !== "COD" && (
+              {paymentType !== "Cash On Delivery" && (
                 <div className="p-3 bg-slate-50 text-xs rounded border space-y-1">
                   <p className="font-bold">পেমেন্ট ডিটেইলস:</p>
                   {paymentType === "Bank Transfer" ? (
                     <p>BRAC Bank | A/C: 1057436470001 | SOUMEN BISWAS | Khulna Branch</p>
                   ) : (
-                    <p>{paymentType} Personal: +8801998411464 / +8801716852654</p>
+                    <p>{paymentType === "Bkash" ? "Personal: +8801998411464" : "Personal: +8801716852654"}</p>
                   )}
                 </div>
               )}
