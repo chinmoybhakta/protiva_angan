@@ -1,36 +1,65 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# 🛒 Bangladeshi Artisan E-Commerce Storefront
 
-## Getting Started
+A modern, responsive, and performance-driven E-Commerce application built with **Next.js (App Router)**, **TypeScript**, **Tailwind CSS**, and **Lucide Icons**. 
 
-First, run the development server:
+Designed specifically for local artisan platforms and customized product marketplaces, this platform supports multi-media product showcases (images & YouTube video embeds), shopping cart management, toast notifications, and Bengali interface localization.
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+---
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## ✨ Features
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+- **📱 Dynamic Media Carousel**:
+  - Seamlessly combines product photos and YouTube video links into a single carousel.
+  - Automatic YouTube Video ID parsing (`watch?v=`, `youtu.be/`, `embed/`, query params).
+  - High-resolution YouTube thumbnail auto-generation without external backend dependencies.
+  - Smooth embedded video playback with auto-play triggers.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- **🛍️ Complete Cart Management**:
+  - Integrated `CartContext` for centralized cart state.
+  - "Add to Cart" with custom animated notification toasts.
+  - Quick "Buy Now" flow that immediately opens the cart drawer.
 
-## Learn More
+- **🎨 Tailored UI / UX**:
+  - Bengali (বাংলা) font support and localized UX copy.
+  - Customized badges (`কাস্টমাইজড`) and artisan owner details (`কারিগর`).
+  - Warm amber-toned aesthetic customized with Tailwind CSS.
 
-To learn more about Next.js, take a look at the following resources:
+- **⚡ Optimized Performance**:
+  - Fully dynamic Next.js Client Components (`"use client"`).
+  - Unoptimized flag fallback for external YouTube thumbnail CDN requests (`img.youtube.com`).
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+---
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## 🛠️ Tech Stack
 
-## Deploy on Vercel
+- **Framework**: [Next.js 14+ (App Router)](https://nextjs.org/)
+- **Language**: [TypeScript](https://www.typescriptlang.org/)
+- **Styling**: [Tailwind CSS](https://tailwindcss.com/)
+- **Icons**: [Lucide React](https://lucide.dev/)
+- **State Management**: React Context API (`CartContext`)
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+---
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## 📁 Project Structure
+
+```text
+├── src/
+│   ├── app/
+│   │   ├── layout.tsx         # Global layout wrapped with CartProvider
+│   │   ├── page.tsx           # Home product listing grid
+│   │   └── products/
+│   │       └── [id]/
+│   │           └── page.tsx   # Detailed product view with media gallery
+│   ├── components/
+│   │   ├── ProductCard.tsx    # Compact media card with carousel & instant buy
+│   │   ├── CartDrawer.tsx     # Sliding sidebar cart component
+│   │   └── Toast.tsx          # Alert notification popups
+│   ├── context/
+│   │   └── CartContext.tsx    # Shopping cart global state logic
+│   └── types/
+│       └── index.ts           # Shared TypeScript interface definitions
+├── public/
+│   └── placeholder.jpg        # Fallback images
+├── next.config.js             # Next.js image domain configurations
+├── package.json
+└── README.md
